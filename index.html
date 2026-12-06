@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Развитие киноиндустрии США</title>
+<style>
+:root{color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3e6d8;--hint:#6b3a33;--ink:#2b0d12}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1210;--hint:#e8c9b8;--ink:#fbe9dc}}
+:root[data-theme="dark"]{--bg:#1d1210;--hint:#e8c9b8;--ink:#fbe9dc}
+*{box-sizing:border-box}
+.pat{position:fixed;inset:0;width:100%;height:100%;z-index:-1;color:var(--ink);opacity:.085;pointer-events:none}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;padding:28px 16px 40px}
+header{text-align:center;margin-bottom:28px}
+header h1{margin:0;font-size:clamp(26px,5vw,44px);line-height:1.15;font-weight:800;letter-spacing:-.02em}
+header p{margin:10px 0 0;color:var(--hint);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px;width:min(1360px,100%)}
+.flip{width:100%;aspect-ratio:1;perspective:1800px;container-type:inline-size;cursor:pointer;outline:none}
+.inner{position:relative;width:100%;height:100%;transition:transform .85s cubic-bezier(.35,.1,.2,1);transform-style:preserve-3d}
+.flip.on .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:6cqw;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fbf1e6;box-shadow:0 3cqw 8cqw rgba(60,15,15,.35);color:#2b0d12}
+.face svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.back{transform:rotateY(180deg)}
+.txt{position:absolute;left:8.5cqw;top:8cqw;width:58cqw}
+.eb{display:inline-block;font-size:3.2cqw;font-weight:700;color:#fff;background:var(--acc);padding:1.1cqw 3cqw;border-radius:99cqw;margin-bottom:2.6cqw}
+h2{margin:0;font-size:7.6cqw;line-height:1.12;font-weight:800;letter-spacing:-.02em}
+.sub{margin:3.2cqw 0 0;font-size:3.9cqw;line-height:1.45;width:42cqw;color:#4a2a2a}
+.tap{position:absolute;left:8.5cqw;bottom:7cqw;display:flex;align-items:center;gap:2cqw;font-size:3.3cqw;font-weight:600;color:var(--acc);background:#fff8;padding:1.6cqw 3.2cqw;border-radius:99cqw}
+.tap i{width:2.2cqw;height:2.2cqw;border-radius:50%;background:var(--acc);animation:p 1.6s infinite}
+@keyframes p{50%{transform:scale(1.7);opacity:.4}}
+.scroll{position:absolute;inset:0;padding:8cqw 8cqw 12cqw;overflow-y:auto}
+.back h3{margin:0 0 3.2cqw;font-size:5.8cqw;line-height:1.2;font-weight:800}
+.back h3::after{content:"";display:block;width:14cqw;height:1.2cqw;border-radius:1cqw;background:linear-gradient(90deg,var(--acc),var(--acc2));margin-top:2.4cqw}
+.back p{margin:0 0 2.4cqw;font-size:3.7cqw;line-height:1.45;color:#3b2326}
+.chips{display:flex;flex-wrap:wrap;gap:1.6cqw;margin:3cqw 0 6cqw;padding:0;list-style:none}
+.chips li{font-size:3.1cqw;font-weight:600;padding:1cqw 2.4cqw;border-radius:99cqw;color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,#fff)}
+.ret{position:absolute;right:6cqw;bottom:4.5cqw;font-size:3.2cqw;font-weight:600;color:var(--acc);background:#fffc;padding:1.2cqw 3cqw;border-radius:99cqw}
+.flip:focus-visible .face{outline:3px solid #f2a93b}
+.quiz{width:min(760px,100%);margin-top:64px}
+.quiz h2{text-align:center;font-size:clamp(24px,4vw,34px);margin:0 0 6px;font-weight:800;letter-spacing:-.02em}
+.quiz .lead{text-align:center;color:var(--hint);margin:0 0 22px;font-size:15px}
+.qc{background:#fdf8f1;color:#2b0d12;border-radius:28px;padding:28px;box-shadow:0 18px 50px rgba(60,15,15,.3)}
+.bar{height:8px;background:#f0dcc9;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#9e1828,#e8912a);transition:width .4s}
+.meta{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:#9e1828;margin:14px 0 4px}
+.q{font-size:clamp(18px,2.6vw,22px);font-weight:700;line-height:1.3;margin:8px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;font-size:15px;line-height:1.35;text-align:left;padding:14px 16px;border-radius:16px;border:2px solid #ecd5bf;background:#fff;color:inherit;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.opt:hover:not(:disabled){border-color:#e8912a;transform:translateY(-1px)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:#1f9d6b;background:#e3f6ec}
+.opt.no{border-color:#c4283a;background:#fde8ea}
+.fb{display:none;margin-top:14px;padding:12px 14px;border-radius:14px;background:#fff1da;font-size:14px;line-height:1.45}
+.fb.show{display:block}
+.nx{display:none;margin-top:16px;font:inherit;font-weight:700;color:#fff;background:linear-gradient(90deg,#b3202f,#e8912a);border:0;border-radius:99px;padding:12px 26px;cursor:pointer}
+.nx.show{display:inline-block}
+.res{text-align:center;padding:10px 0}
+.res .big{font-size:56px;font-weight:800;line-height:1.1;background:linear-gradient(90deg,#b3202f,#e8912a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.res p{font-size:16px;line-height:1.45;margin:10px 0}
+.res .rp{color:#9e1828;font-weight:600}
+.ft{width:min(760px,100%);margin-top:56px;padding-top:22px;border-top:1px solid color-mix(in srgb,var(--hint) 30%,transparent);text-align:center;font-size:14px;line-height:1.7;color:var(--hint)}
+.ft b{color:var(--ink);font-weight:700}
+.src{width:min(760px,100%);margin-top:48px;font-size:13px;line-height:1.55;color:var(--hint)}
+.src summary{cursor:pointer;list-style:none;text-align:center;opacity:.8;user-select:none}
+.src summary::-webkit-details-marker{display:none}
+.src summary::after{content:" \25BE";display:inline-block;transition:transform .2s}
+.src[open] summary::after{transform:rotate(180deg)}
+.src summary:hover{opacity:1}
+.src ol{margin:14px 0 0;padding-left:22px}
+.src li{margin-bottom:9px}
+.src a{color:inherit;text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+@media (prefers-reduced-motion:reduce){.inner{transition:none}.tap i{animation:none}}
+</style>
+</head>
+<body>
+<svg class="pat" aria-hidden="true"><defs><pattern id="pt" width="140" height="140" patternUnits="userSpaceOnUse"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><g transform="translate(35 35)"><circle r="16"/><circle r="3"/><circle cy="-9" r="2.5"/><circle cx="8.5" cy="-3" r="2.5"/><circle cx="5" cy="7" r="2.5"/><circle cx="-5" cy="7" r="2.5"/><circle cx="-8.5" cy="-3" r="2.5"/></g><g transform="translate(105 35)"><rect x="-13" y="-10" width="26" height="20" rx="5"/><path d="M-3-5l8 5-8 5z"/></g><g transform="translate(35 105)"><rect x="-15" y="-11" width="30" height="22" rx="2"/><path d="M-15-6h-4M-15 6h-4M15-6h4M15 6h4"/></g><path transform="translate(105 105)" d="M0-14L3.9-4.4 14-4.4 6 1.8 8.8 12 0 6-8.8 12-6 1.8-14-4.4-3.9-4.4z"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#pt)"/></svg>
+<header><h1>Развитие киноиндустрии США</h1><p>Семинар № 4 · нажмите на карточку, чтобы перевернуть и прочитать</p></header>
+<main class="grid" id="g"></main>
+<section class="quiz"><div class="qc" id="qz"></div></section>
+<details class="src"><summary>Список использованных источников</summary><ol>
+<li>Library of Congress. <i>History of Edison Motion Pictures</i>.<br><a href="https://www.loc.gov/collections/edison-company-motion-pictures-and-sound-recordings/articles-and-essays/history-of-edison-motion-pictures/" target="_blank" rel="noopener">https://www.loc.gov/collections/edison-company-motion-pictures-and-sound-recordings/articles-and-essays/history-of-edison-motion-pictures/</a></li>
+<li>Kornhaber D. <i>American Film from the Silent Era to the “Talkies”</i>. Oxford Research Encyclopedia of American History. 2019.</li>
+<li>Gleich J. <i>American Film since 1945</i>. Oxford Research Encyclopedia of American History. 2017.</li>
+<li>Kozloff S. <i>American Cinema, 1939–1975</i>. Oxford Bibliographies in Cinema and Media Studies.</li>
+<li>Motion Picture Association. <i>The American Motion Picture and Television Industry: Creating Jobs, Trading Around the World</i>. Данные за 2024 год; опубликовано 10 февраля 2026 года.<br><a href="https://www.motionpictures.org/research-docs/the-american-motion-picture-and-television-industry-creating-jobs-trading-around-the-world-2024/" target="_blank" rel="noopener">https://www.motionpictures.org/research-docs/the-american-motion-picture-and-television-industry-creating-jobs-trading-around-the-world-2024/</a></li>
+<li>Ramón A.-C., Tran M., Abston J., Hunt D. <i>Hollywood Diversity Report 2025: Part 2 — Streaming</i>. UCLA Entertainment &amp; Media Research Initiative. 2025.<br><a href="https://socialsciences.ucla.edu/wp-content/uploads/2025/06/UCLA-Hollywood-Diversity-Report-2025-Streaming-Film-6-18-2025.pdf" target="_blank" rel="noopener">https://socialsciences.ucla.edu/wp-content/uploads/2025/06/UCLA-Hollywood-Diversity-Report-2025-Streaming-Film-6-18-2025.pdf</a></li>
+</ol></details>
+<footer class="ft"><b>Работу сделали</b><br>Киселев Глеб Дмитриевич, Каталымова Ярослава Александровна, Спасская Софья Артемовна и Ильясова Диана Ринадовна<br>студенты 2 курса МиУКМ-1</footer>
+<script>
+const P=[
+["#d93a48","#9e1828","#ffc864","#e8912a","#fdf6ee","#f6d7bd"],
+["#b98a58","#7a5230","#ecd5a2","#c49a55","#fbf3e3","#ecd9b4"],
+["#6b7482","#2d323a","#f4f4f4","#b4bac3","#f7f7f7","#d6d9de"],
+["#9b2145","#5c0f25","#ffd56b","#d9a21b","#fff4dc","#f3d9a0"],
+["#2aa198","#136b66","#ffb86b","#f08a3e","#eef8f6","#bfe3de"],
+["#8a35a0","#4b1560","#ff9a4a","#e8661c","#fbf0ff","#ecd3f5"],
+["#3b7be8","#1a3f9e","#6ae6cb","#25b8a0","#eef4ff","#c4d7fb"],
+["#e8346b","#9a0f3b","#8d9bff","#4a55d8","#fff0f4","#f7c9d8"]];
+const D=[
+{e:"",t:"Развитие киноиндустрии США",s:"Основные этапы, значимые события, авторы и фильмы",h:"Киноиндустрия США",
+p:["Киноиндустрия США является одной из наиболее влиятельных и масштабных в мире. Американский кинематограф во многом сформировал современное представление о массовом кино, разработал эффективную систему производства и распространения фильмов, а также превратил кино в важную часть мировой культуры и экономики.","Центром американской киноиндустрии традиционно считается Голливуд — район Лос-Анджелеса, название которого стало обозначением американской студийной системы в целом. Однако развитие американского кино — это не только история известных режиссёров и актёров. Это также история технологических открытий, экономических преобразований, конкуренции, изменения общественных ценностей и борьбы за внимание зрителей."],c:[]},
+{e:"Конец XIX — начало XX века",t:"Зарождение американского кино",s:"Эдисон, кинетоскоп и первые фильмы",h:"Зарождение американского кино",
+p:["История американского кино начинается в конце XIX века. В лаборатории Томаса Эдисона были созданы кинетограф для съёмки и кинетоскоп, позволявший одному зрителю смотреть короткие фильмы. Важную роль в разработке сыграл Уильям Диксон.","Затем появилась кинопроекция, а с ней первые кинотеатры: кино стало массовым зрелищем. Центр производства переместился из Нью-Йорка и Нью-Джерси в Южную Калифорнию: тёплый климат, солнце, разнообразные пейзажи и стремление независимых студий уйти от патентного давления Motion Picture Patents Company."],c:["Кинетоскоп","Первые кинотеатры","Переезд в Калифорнию"]},
+{e:"1910–1920-е годы",t:"Голливуд и эпоха немого кино",s:"Студии, кинозвёзды и Чарли Чаплин",h:"Голливуд и эпоха немого кино",
+p:["Возникают крупные студии: Universal Pictures, Paramount Pictures, Warner Bros., Metro-Goldwyn-Mayer. Формируется система кинозвёзд: имена актёров превращаются в узнаваемые бренды.","Чарли Чаплин стал мировой знаменитостью: выразительная пластика и визуальный юмор понятны зрителям любой страны. В кино развиваются монтаж, крупные планы и параллельные сюжетные линии. Немое кино заложило техническую, художественную и коммерческую основу влияния Голливуда."],c:["Чарли Чаплин","Система кинозвёзд","Крупные студии"]},
+{e:"Конец 1920-х — 1940-е",t:"Золотой век Голливуда",s:"«Певец джаза», «Унесённые ветром»",h:"Золотой век Голливуда. Появление звукового кино",
+p:["В 1927 году выходит «Певец джаза» — первый полнометражный фильм с синхронизированными пением и диалогом. Звук изменил профессию актёра и производство: студиям и кинотеатрам пришлось переоснащаться.","В 1930–1940-е сложилась классическая студийная система: компании контролировали производство, прокат и кинотеатры, а артисты работали по долгосрочным контрактам. Среди знаковых фильмов — «Унесённые ветром» и «Волшебник страны Оз» (1939), «Касабланка» (1942)."],c:["«Певец джаза»","«Унесённые ветром»","«Волшебник страны Оз»"]},
+{e:"1950–1960-е годы",t:"Кризис студий и эра телевидения",s:"«Психо» и конкуренция с ТВ",h:"Кризис студийной системы",
+p:["После войны кинотеатры теряют зрителей: людям доступно телевидение, меняется образ жизни в пригородах. Решение Верховного суда 1948 года по делу United States v. Paramount Pictures отделило крупнейшие студии от их кинотеатров и ограничило блок-букинг.","В ответ Голливуд делает ставку на зрелищность: широкоформатные системы, стереозвук, цвет, масштабные постановки. Но бюджеты росли, а неудачи ударяли по студиям всё сильнее."],c:["Дело Paramount, 1948","Телевидение","«Психо», 1960"]},
+{e:"1960–1980-е годы",t:"«Новый Голливуд» и блокбастеры",s:"«Крёстный отец», «Челюсти», «Звёздные войны»",h:"«Новый Голливуд» и эпоха блокбастеров",
+p:["В конце 1960-х — 1970-е новое поколение режиссёров (Коппола, Скорсезе, Спилберг) обращается к насилию, неравенству, войне и личной свободе. Знаковые фильмы: «Беспечный ездок» (1969), «Крёстный отец» (1972), «Таксист» (1976).","«Челюсти» (1975) и «Звёздные войны» (1977) задали модель летнего блокбастера: массовая реклама, широкий прокат, франшизы и мерчандайзинг в беспрецедентных масштабах."],c:["«Крёстный отец»","«Таксист»","«Челюсти»","«Звёздные войны»"]},
+{e:"Конец XX — начало XXI века",t:"Глобализация и цифровые технологии",s:"«Матрица», «Аватар», «Бойцовский клуб»",h:"Голливуд: глобализация и цифровые технологии",
+p:["Студии становятся частью глобальных медиакорпораций, растёт значение международного проката. Компьютерная графика открывает новые возможности: «Парк юрского периода» (1993), «Матрица» (1999), «Аватар» (2009).","Развиваются франшизы: киновселенная Marvel, «Гарри Поттер», «Трансформеры». Но ставка на проверенные форматы затрудняет жизнь оригинальным проектам среднего бюджета и независимому кино."],c:["«Матрица»","«Аватар»","«Бойцовский клуб»"]},
+{e:"XXI век",t:"Современная киноиндустрия США",s:"Стриминг, франшизы и ИИ",h:"Современная киноиндустрия США",
+p:["Главный фактор XXI века — стриминг: Netflix, Amazon Prime Video и Disney+ изменили распространение фильмов. После пандемии COVID-19 система строится как сочетание кинотеатров, цифровой дистрибуции и стриминга. «Барби» и «Оппенгеймер» (2023), «Дюна: Часть вторая» (2024) показали, что зрители идут в кино.","Вызовы: рост бюджетов, конкуренция с видеоиграми, забастовки 2023 года, искусственный интеллект и вопросы авторских прав. По данным MPA за 2024 год, индустрия поддерживает около 2,01 млн рабочих мест."],c:["«Барби»","«Оппенгеймер»","«Дюна: Часть вторая»"]}];
+const I=[
+c=>`<polygon points="665,556 679,598 723,598 687,624 701,666 665,640 629,666 643,624 607,598 651,598" fill="#fff"/>`,
+c=>`<rect x="625" y="570" width="80" height="70" rx="8" fill="#fff"/><circle cx="665" cy="592" r="11" fill="${c[1]}"/><rect x="640" y="618" width="50" height="8" rx="4" fill="${c[3]}"/>`,
+c=>`<rect x="618" y="628" width="94" height="10" rx="5" fill="#fff"/><path d="M634 628q0-52 31-52t31 52z" fill="#fff"/>`,
+c=>`<path d="M650 646V574l46-12v72" stroke="#fff" stroke-width="12" fill="none"/><circle cx="638" cy="648" r="15" fill="#fff"/><circle cx="684" cy="636" r="15" fill="#fff"/>`,
+c=>`<rect x="620" y="578" width="90" height="62" rx="10" fill="#fff"/><path d="M650 578l-16-22M680 578l16-22" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`,
+c=>`<rect x="618" y="590" width="70" height="50" rx="8" fill="#fff"/><path d="M692 604l30-14v48l-30-14z" fill="#fff"/><circle cx="640" cy="574" r="14" fill="#fff"/><circle cx="672" cy="574" r="14" fill="#fff"/>`,
+c=>`<circle cx="665" cy="605" r="42" fill="none" stroke="#fff" stroke-width="9"/><ellipse cx="665" cy="605" rx="18" ry="42" fill="none" stroke="#fff" stroke-width="7"/><path d="M623 605h84" stroke="#fff" stroke-width="7"/>`,
+c=>`<path d="M620 592q45-40 90 0M637 616q28-24 56 0" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="665" cy="640" r="8" fill="#fff"/>`];
+function art(k){const c=P[k],u=n=>`url(#${n}${k})`;
+const dev=k==1?`<g filter="${u("s")}"><rect x="450" y="490" width="400" height="285" rx="22" fill="${u("r")}"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="460" y="${505+i*33}" width="12" height="16" rx="3" fill="${c[4]}"/><rect x="828" y="${505+i*33}" width="12" height="16" rx="3" fill="${c[4]}"/>`).join("")}<rect x="480" y="510" width="340" height="255" rx="6" fill="${u("a")}"/><g transform="translate(-15 32)">${I[1](c)}</g></g>`
+:`<g filter="${u("s")}"><rect x="520" y="470" width="290" height="470" rx="48" fill="${c[1]}"/><rect x="534" y="484" width="262" height="442" rx="36" fill="${u("c")}"/><rect x="600" y="470" width="130" height="22" rx="11" fill="${c[1]}"/><rect x="590" y="530" width="150" height="150" rx="38" fill="${u("r")}"/>${I[k](c)}<circle cx="565" cy="730" r="17" fill="${c[3]}"/><rect x="598" y="720" width="170" height="20" rx="10" fill="${c[5]}"/><circle cx="565" cy="780" r="17" fill="${c[3]}"/><rect x="598" y="770" width="130" height="20" rx="10" fill="${c[5]}"/><rect x="560" y="830" width="200" height="34" rx="17" fill="${c[5]}"/></g>`;
+return `<svg class="bg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="b${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[4]}"/><stop offset="1" stop-color="${c[5]}"/></linearGradient><linearGradient id="r${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient><linearGradient id="a${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[2]}"/><stop offset="1" stop-color="${c[3]}"/></linearGradient><linearGradient id="c${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="${c[5]}"/></linearGradient><filter id="s${k}" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="${c[1]}" flood-opacity=".3"/></filter></defs>
+<rect width="1000" height="1000" fill="${u("b")}"/><circle cx="40" cy="-10" r="150" fill="${c[1]}"/><circle cx="0" cy="820" r="420" fill="#fff" opacity=".45"/><circle cx="930" cy="40" r="330" fill="${c[3]}" opacity=".3"/>
+<g fill="${c[3]}" opacity=".3"><path d="M640 330L830 235 1020 330z"/><rect x="640" y="340" width="380" height="26"/>${[660,740,820,900,980].map(x=>`<rect x="${x}" y="372" width="34" height="230"/>`).join("")}<rect x="820" y="170" width="6" height="70"/><path d="M826 172l50 14-50 14z"/></g>
+<circle cx="690" cy="720" r="250" fill="${u("r")}"/>${dev}
+<g filter="${u("s")}"><path d="M830 590q0-50 50-50h70q50 0 50 50v50q0 50-50 50h-60l-45 38 8-38q-23-7-23-50z" fill="${u("a")}"/><circle cx="880" cy="615" r="14" fill="#fff"/><circle cx="925" cy="615" r="14" fill="#fff"/><circle cx="970" cy="615" r="14" fill="#fff"/></g>
+<g filter="${u("s")}" transform="translate(30 215) scale(.8)"><circle cx="300" cy="660" r="118" fill="${u("a")}"/><g fill="#fff"><circle cx="300" cy="590" r="28"/><circle cx="367" cy="640" r="28"/><circle cx="341" cy="716" r="28"/><circle cx="259" cy="716" r="28"/><circle cx="233" cy="640" r="28"/></g><circle cx="300" cy="660" r="20" fill="${c[1]}"/></g>
+<g stroke="${c[3]}" stroke-width="16" stroke-linecap="round" transform="translate(0 80)"><path d="M130 600l-50-20M122 665H64M135 725l-46 28"/></g>
+<g filter="${u("s")}" transform="rotate(-8 540 880)"><rect x="400" y="842" width="290" height="140" rx="22" fill="${u("r")}"/><rect x="400" y="790" width="290" height="50" rx="14" fill="#2b0d12"/><g fill="#fdf6ee"><path d="M425 792h40l-24 46h-40z"/><path d="M505 792h40l-24 46h-40z"/><path d="M585 792h40l-24 46h-40z"/></g><rect x="430" y="880" width="120" height="14" rx="7" fill="${c[2]}"/><rect x="430" y="910" width="190" height="14" rx="7" fill="#fff" opacity=".5"/></g>
+<g filter="${u("s")}"><rect x="735" y="800" width="200" height="190" rx="46" fill="${u("a")}"/><path d="M804 840l74 55-74 55z" fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round"/></g></svg>`}
+function back(k){const c=P[k];return `<svg class="bg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1000" height="1000" fill="#fdf8f1"/><circle cx="1000" cy="0" r="260" fill="${c[5]}" opacity=".8"/><circle cx="0" cy="1000" r="220" fill="${c[1]}" opacity=".12"/></svg>`}
+const g=document.getElementById("g");
+D.forEach((d,k)=>{const c=P[k],e=document.createElement("div");e.className="flip";e.tabIndex=0;e.setAttribute("role","button");e.setAttribute("aria-pressed","false");e.setAttribute("aria-label",d.t+": нажмите, чтобы перевернуть");e.style.cssText=`--acc:${c[1]};--acc2:${c[3]}`;
+e.innerHTML=`<div class="inner"><div class="face front">${art(k)}<div class="txt">${d.e?`<span class="eb">${d.e}</span>`:""}<h2>${d.t}</h2><p class="sub">${d.s}</p></div><div class="tap"><i></i>Нажмите, чтобы прочитать</div></div><div class="face back">${back(k)}<div class="scroll"><h3>${d.h}</h3>${d.p.map(x=>`<p>${x}</p>`).join("")}${d.c.length?`<ul class="chips">${d.c.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</div><div class="ret">↺ Вернуть</div></div></div>`;
+const t=()=>e.setAttribute("aria-pressed",e.classList.toggle("on"));
+e.onclick=t;e.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();t()}};g.appendChild(e)});
+const Q=[
+{c:2,q:"Кто из сотрудников лаборатории Эдисона сыграл важную роль в создании кинетографа и кинетоскопа?",o:["Уильям Диксон","Джордж Лукас","Чарли Чаплин","Альфред Хичкок"],a:0,e:"Это Уильям Кеннеди Лори Диксон. Поэтому приписывать создание этих устройств одному Эдисону — упрощение."},
+{c:2,q:"Почему центр кинопроизводства переместился в Южную Калифорнию?",o:["Там находились все кинотеатры страны","Мягкий климат, солнце, разнообразные пейзажи и желание независимых студий уйти от патентного давления","В Нью-Йорке запретили съёмки фильмов","В Калифорнии были самые дешёвые актёры"],a:1,e:"Формирование Голливуда объяснялось сочетанием природных, экономических и правовых факторов, в том числе давлением Motion Picture Patents Company."},
+{c:3,q:"Что продемонстрировала мировая популярность Чарли Чаплина?",o:["Что зрителям не нужны комедии","Что актёров нужно скрывать от публики","Что визуальный юмор понятен без знания языка и у американского кино глобальный потенциал","Что кино лучше снимать только в Нью-Йорке"],a:2,e:"Выразительная пластика и визуальный юмор были понятны зрителям независимо от языка и национальности."},
+{c:4,q:"Какой фильм 1927 года стал символом перехода от немого кино к звуковому?",o:["«Касабланка»","«Певец джаза»","«Унесённые ветром»","«Психо»"],a:1,e:"«Певец джаза» — первый полнометражный фильм с синхронизированными пением и диалогом, хотя он и не был полностью «говорящим»."},
+{c:5,q:"К чему привело решение Верховного суда США 1948 года по делу United States v. Paramount Pictures?",o:["К запрету фильмов на телевидении","К закрытию всех киностудий","К введению цензурного кодекса","К отделению крупнейших студий от их кинотеатров и ограничению блок-букинга"],a:3,e:"Студии потеряли контроль над кинотеатральным рынком, и классическая студийная модель стала постепенно разрушаться."},
+{c:6,q:"Какие два фильма 1970-х задали модель летнего блокбастера и франшиз?",o:["«Таксист» и «Беспечный ездок»","«Крёстный отец» и «Касабланка»","«Челюсти» и «Звёздные войны»","«Матрица» и «Аватар»"],a:2,e:"«Челюсти» (1975) и «Звёздные войны» (1977): массовая реклама, широкий прокат, франшизы и мерчандайзинг в беспрецедентных масштабах."},
+{c:7,q:"Какой из этих фильмов 2009 года показал новые возможности компьютерной графики?",o:["«Парк юрского периода»","«Аватар»","«Челюсти»","«Таксист»"],a:1,e:"«Аватар» вышел в 2009 году. «Парк юрского периода» — 1993-й, «Матрица» — 1999-й."},
+{c:8,q:"Какой фактор стал главным в изменении киноиндустрии в XXI веке?",o:["Появление звукового кино","Развитие стриминговых платформ","Переезд студий в Калифорнию","Введение цветной плёнки"],a:1,e:"Netflix, Amazon Prime Video и Disney+ изменили распространение фильмов; сегодня система сочетает кинотеатры, цифровую дистрибуцию и стриминг."}];
+const qz=document.getElementById("qz");let qi=0,qs=0,miss=[];
+const sh=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a};
+function draw(){const n=Q.length;
+if(qi>=n){const m=qs>=7?"Отлично! Вы уверенно ориентируетесь в истории Голливуда.":qs>=5?"Хороший результат! Перечитайте карточки по ошибкам, и будет идеально.":"Стоит перечитать карточки выше и попробовать ещё раз.";
+qz.innerHTML=`<div class="bar"><i style="width:100%"></i></div><div class="res"><div class="big">${qs} / ${n}</div><p>${m}</p>${miss.length?`<p class="rp">Стоит повторить карточки: ${[...new Set(miss)].join(", ")}</p>`:""}<button class="nx show">Пройти ещё раз</button></div>`;
+qz.querySelector(".nx").onclick=()=>{qi=qs=0;miss=[];draw()};return}
+const d=Q[qi];
+qz.innerHTML=`<div class="bar"><i style="width:${qi/n*100}%"></i></div><div class="meta"><span>Вопрос ${qi+1} из ${n}</span><span>Верно: ${qs}</span></div><p class="q">${d.q}</p><div class="opts">${sh(d.o.map((t,j)=>j)).map(j=>`<button class="opt" data-j="${j}">${d.o[j]}</button>`).join("")}</div><div class="fb" aria-live="polite"></div><button class="nx">${qi==n-1?"Результат":"Дальше"}</button>`;
+const fb=qz.querySelector(".fb"),nx=qz.querySelector(".nx"),bs=[...qz.querySelectorAll(".opt")];
+bs.forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=j===d.a;bs.forEach(x=>{x.disabled=true;if(+x.dataset.j===d.a)x.classList.add("ok")});
+if(!ok)b.classList.add("no");ok?qs++:miss.push(d.c);
+fb.textContent=(ok?"Верно! ":"Не совсем. ")+d.e;fb.classList.add("show");nx.classList.add("show");qz.querySelector(".bar i").style.width=(qi+1)/n*100+"%"});
+nx.onclick=()=>{qi++;draw()}}
+draw();
+</script>
+</body>
+</html>
