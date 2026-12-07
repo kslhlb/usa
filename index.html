@@ -42,6 +42,15 @@ h2{margin:0;font-size:7.6cqw;line-height:1.12;font-weight:800;letter-spacing:-.0
 .chips li{font-size:3.1cqw;font-weight:600;padding:1cqw 2.4cqw;border-radius:99cqw;color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,#fff)}
 .ret{position:absolute;right:6cqw;bottom:4.5cqw;font-size:3.2cqw;font-weight:600;color:var(--acc);background:#fffc;padding:1.2cqw 3cqw;border-radius:99cqw}
 .flip:focus-visible .face{outline:3px solid #f2a93b}
+.fs{position:absolute;top:3.5cqw;right:3.5cqw;z-index:3;width:max(8.5cqw,32px);height:max(8.5cqw,32px);padding:0;border:0;border-radius:50%;background:#fffd;color:var(--acc);display:grid;place-items:center;cursor:pointer;box-shadow:0 .6cqw 2cqw rgba(0,0,0,.22);transition:transform .2s,background .2s}
+.fs:hover{transform:scale(1.1);background:#fff}
+.fs svg{width:55%;height:55%}
+.ov{position:fixed;inset:0;z-index:100;background:rgba(18,9,7,.9);display:flex;align-items:center;justify-content:center;padding:16px;animation:fi .25s}
+@keyframes fi{from{opacity:0}}
+.ov .flip{width:min(100%,calc(100dvh - 32px));max-width:none;flex:none}
+.ov .fs{display:none}
+.ov .x{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#ffffff26;color:#fff;font-size:20px;cursor:pointer}
+.ov .x:hover{background:#ffffff45}
 .quiz{width:min(760px,100%);margin-top:64px}
 .quiz h2{text-align:center;font-size:clamp(24px,4vw,34px);margin:0 0 6px;font-weight:800;letter-spacing:-.02em}
 .quiz .lead{text-align:center;color:var(--hint);margin:0 0 22px;font-size:15px}
@@ -145,11 +154,24 @@ return `<svg class="bg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid sl
 <g filter="${u("s")}" transform="rotate(-8 540 880)"><rect x="400" y="842" width="290" height="140" rx="22" fill="${u("r")}"/><rect x="400" y="790" width="290" height="50" rx="14" fill="#2b0d12"/><g fill="#fdf6ee"><path d="M425 792h40l-24 46h-40z"/><path d="M505 792h40l-24 46h-40z"/><path d="M585 792h40l-24 46h-40z"/></g><rect x="430" y="880" width="120" height="14" rx="7" fill="${c[2]}"/><rect x="430" y="910" width="190" height="14" rx="7" fill="#fff" opacity=".5"/></g>
 <g filter="${u("s")}"><rect x="735" y="800" width="200" height="190" rx="46" fill="${u("a")}"/><path d="M804 840l74 55-74 55z" fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round"/></g></svg>`}
 function back(k){const c=P[k];return `<svg class="bg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1000" height="1000" fill="#fdf8f1"/><circle cx="1000" cy="0" r="260" fill="${c[5]}" opacity=".8"/><circle cx="0" cy="1000" r="220" fill="${c[1]}" opacity=".12"/></svg>`}
+const FS=`<button class="fs" type="button" aria-label="Открыть на весь экран" title="На весь экран"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>`;
 const g=document.getElementById("g");
 D.forEach((d,k)=>{const c=P[k],e=document.createElement("div");e.className="flip";e.tabIndex=0;e.setAttribute("role","button");e.setAttribute("aria-pressed","false");e.setAttribute("aria-label",d.t+": нажмите, чтобы перевернуть");e.style.cssText=`--acc:${c[1]};--acc2:${c[3]}`;
-e.innerHTML=`<div class="inner"><div class="face front">${art(k)}<div class="txt">${d.e?`<span class="eb">${d.e}</span>`:""}<h2>${d.t}</h2><p class="sub">${d.s}</p></div><div class="tap"><i></i>Нажмите, чтобы прочитать</div></div><div class="face back">${back(k)}<div class="scroll">${im(k)}<h3>${d.h}</h3>${d.p.map(x=>`<p>${x}</p>`).join("")}${d.c.length?`<ul class="chips">${d.c.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</div><div class="ret">↺ Вернуть</div></div></div>`;
+e.innerHTML=`<div class="inner"><div class="face front">${art(k)}<div class="txt">${d.e?`<span class="eb">${d.e}</span>`:""}<h2>${d.t}</h2><p class="sub">${d.s}</p></div><div class="tap"><i></i>Нажмите, чтобы прочитать</div>${FS}</div><div class="face back">${back(k)}<div class="scroll">${im(k)}<h3>${d.h}</h3>${d.p.map(x=>`<p>${x}</p>`).join("")}${d.c.length?`<ul class="chips">${d.c.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</div><div class="ret">↺ Вернуть</div>${FS}</div></div>`;
 const t=()=>e.setAttribute("aria-pressed",e.classList.toggle("on"));
-e.onclick=t;e.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();t()}};g.appendChild(e)});
+e.onclick=t;e.onkeydown=ev=>{if(ev.target===e&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();t()}};e.querySelectorAll(".fs").forEach(b=>b.onclick=ev=>{ev.stopPropagation();openFs(e)});g.appendChild(e)});
+let ov=null;
+function closeFs(){if(!ov)return;ov.remove();ov=null;document.body.style.overflow="";if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+function openFs(src){closeFs();ov=document.createElement("div");ov.className="ov";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");
+const c=src.cloneNode(true);
+c.onclick=ev=>{ev.stopPropagation();c.setAttribute("aria-pressed",c.classList.toggle("on"))};
+c.onkeydown=ev=>{if(ev.target===c&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();c.click()}};
+const x=document.createElement("button");x.className="x";x.type="button";x.setAttribute("aria-label","Закрыть");x.textContent="✕";x.onclick=closeFs;
+ov.onclick=ev=>{if(ev.target===ov)closeFs()};
+ov.append(c,x);document.body.appendChild(ov);document.body.style.overflow="hidden";c.focus({preventScroll:true});
+if(ov.requestFullscreen)ov.requestFullscreen().catch(()=>{})}
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape")closeFs()});
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)closeFs()});
 const Q=[
 {c:2,q:"Кто из сотрудников лаборатории Эдисона сыграл важную роль в создании кинетографа и кинетоскопа?",o:["Уильям Диксон","Джордж Лукас","Чарли Чаплин","Альфред Хичкок"],a:0,e:"Это Уильям Кеннеди Лори Диксон. Поэтому приписывать создание этих устройств одному Эдисону — упрощение."},
 {c:2,q:"Почему центр кинопроизводства переместился в Южную Калифорнию?",o:["Там находились все кинотеатры страны","Мягкий климат, солнце, разнообразные пейзажи и желание независимых студий уйти от патентного давления","В Нью-Йорке запретили съёмки фильмов","В Калифорнии были самые дешёвые актёры"],a:1,e:"Формирование Голливуда объяснялось сочетанием природных, экономических и правовых факторов, в том числе давлением Motion Picture Patents Company."},
